@@ -59,7 +59,7 @@ CareerSim AI is an interactive career-planning simulator that helps users explor
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.19+ or 22.12+
 - Python 3.10+
 - `pip`
 
@@ -70,35 +70,30 @@ git clone https://github.com/piyushhh-04/CareerSim-Ai.git
 cd CareerSim-Ai
 ```
 
-### 2. Run the frontend
+### 2. Install dependencies
 
 ```bash
-cd frontend
-npm install
-npm run dev
-```
-
-The Vite development server will print the local URL, normally `http://localhost:5173`.
-
-### 3. Run the backend
-
-From the repository root, create and activate a virtual environment, then install the backend dependencies:
-
-```bash
-python -m venv .venv
+npm --prefix frontend install
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r backend/requirements.txt
-uvicorn backend.app:app --reload --port 8000
 ```
 
-The API will be available at `http://localhost:8000`. Interactive API documentation is available at `http://localhost:8000/docs`.
+### 3. Run the frontend and backend
+
+From the repository root, start each app in a separate terminal:
+
+- Frontend: `npm run frontend`
+- Backend: `npm run backend`
+
+The Vite development server will print the local URL, normally `http://localhost:5173`. The API is available at `http://localhost:8000`, with interactive documentation at `http://localhost:8000/docs`.
 
 ### Environment variables
 
-Copy `.env.example` to `.env` when environment configuration is needed:
+For Gemini-powered simulation generation, copy `.env.example` to `backend/.env` and add your API key:
 
 ```bash
-cp .env.example .env
+cp .env.example backend/.env
 ```
 
 `GEMINI_API_KEY` enables Gemini-powered simulation generation. `GEMINI_MODEL` defaults to `gemini-2.5-flash` and can be changed when a different supported Gemini model is preferred.
